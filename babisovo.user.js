@@ -6,6 +6,9 @@
 // @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt.
 // @version      1.0.0
 // @license      MIT
+// @homepageURL  https://github.com/kasparek-net/babisovo
+// @updateURL    https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js
+// @downloadURL  https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js
 // @match        https://www.rohlik.cz/*
 // @run-at       document-idle
 // @noframes

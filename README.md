@@ -2,6 +2,11 @@
 
 Userscript, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem z holdingu Agrofert. Štítek s názvem firmy je ve výpisech, v detailu i v košíku a nic nezakrývá. Nad výpisem jde označené výrobky skrýt.
 
+## Instalace
+
+1. Nainstaluj správce userscriptů: [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) pro Safari, nebo [Tampermonkey](https://www.tampermonkey.net/) pro Chrome a Firefox.
+2. Otevři [babisovo.user.js](https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js) a potvrď instalaci.
+
 ## Jak to pozná
 
 Podle značky, kterou u produktu uvádí Rohlík. Seznam značek je v `BRANDS` v `babisovo.user.js`, firmy jsou ověřené proti konsolidované výroční zprávě Agrofertu za rok 2025.
