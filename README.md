@@ -1,6 +1,30 @@
+![Babišovo označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png)
+
 # Babišovo
 
 Userscript, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem z holdingu Agrofert. Štítek s názvem firmy je ve výpisech, v detailu i v košíku a nic nezakrývá. Nad výpisem jde označené výrobky skrýt.
+
+## Jak to vypadá
+
+**Ve výpisu** má každý označený výrobek štítek s firmou:
+
+![Výpis se štítky](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/vypis.png)
+
+**Po kliknutí na Skrýt** zůstane jen zbytek. Volba se pamatuje:
+
+![Výpis se skrytými výrobky](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/skryto.png)
+
+**V detailu** je firma vidět i tam, kde ji název výrobku neprozradí:
+
+![Detail výrobku](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/detail.png)
+
+**V košíku** je poslední šance si to rozmyslet:
+
+![Košík](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/kosik.png)
+
+**Na mobilu:**
+
+<img src="https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/mobil.png" width="320" alt="Výpis na mobilu">
 
 ## Instalace
 
