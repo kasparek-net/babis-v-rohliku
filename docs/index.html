@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babišovo: označí na Rohlíku značky Agrofertu</title>
+<meta name="description" content="Doplněk do Safari, Chromu a Firefoxu, který na Rohlíku označí výrobky firem z holdingu Agrofert. Zdarma a s otevřeným kódem.">
+<link rel="canonical" href="https://kasparek-net.github.io/babisovo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kasparek-net.github.io/babisovo/">
+<meta property="og:title" content="Babišovo: s úctou k účtence">
+<meta property="og:description" content="Označí na Rohlíku značky Agrofertu.">
+<meta property="og:image" content="https://kasparek-net.github.io/babisovo/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;font-weight:400 800;font-display:swap;src:url(jost-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Jost;font-weight:400 800;font-display:swap;src:url(jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{color-scheme:light dark;--ground:#e4ebe6;--ink:#16241b;--soft:#4b5c51;--green:#4f8a2a;--deep:#3c6d1e;--red:#c62828;--line:#c3cfc6;--panel:#f3f7f4;--focus:#16241b}
+@media (prefers-color-scheme:dark){:root{--ground:#13211a;--ink:#eaf1ec;--soft:#a9bbb0;--green:#7cb84f;--deep:#a5d67d;--red:#e5484a;--line:#2f4438;--panel:#1b2d23;--focus:#fff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.1875rem/1.55 Jost,"Avenir Next",sans-serif}
+main,footer{max-width:1120px;margin:0 auto;padding:0 32px}
+a{color:var(--deep);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h2{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:1.375rem;line-height:1.25;font-weight:700}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:40px 72px;padding:64px 0 88px;align-items:start}
+.logo{display:block;width:100%;overflow:visible}
+.motto{margin-top:20px;color:var(--deep);font-weight:700;font-size:clamp(1.375rem,2.6vw,1.875rem);line-height:1.1}
+.lead{margin-top:56px;font-size:clamp(1.5rem,2.7vw,2rem);line-height:1.28;font-weight:500;max-width:21em;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+.btn{display:inline-block;background:#c62828;color:#fff;font-weight:700;font-size:1.25rem;line-height:1;padding:19px 28px 20px;border-radius:8px;text-decoration:none}
+.btn:hover{background:#a91f1f}
+.note{margin-top:20px;color:var(--soft);max-width:34em}
+
+.receipt{--paper:#fff;position:relative;color:#1c1c1c;filter:drop-shadow(0 14px 18px rgba(22,36,27,.16));transform:rotate(1.6deg)}
+.paper{background:var(--paper);padding:30px 26px 40px;font-variant-numeric:tabular-nums;font-size:1.0625rem;line-height:1.35;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.paper header{text-align:center;font-weight:700;font-size:1.25rem;padding-bottom:16px;border-bottom:2px dashed #b9b9b9}
+.paper ul{list-style:none;padding:10px 0;border-bottom:2px dashed #b9b9b9}
+.paper li{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:7px 0}
+.tag{grid-column:1/-1;justify-self:start;background:#c62828;color:#fff;font-weight:600;font-size:.875rem;line-height:1.3;padding:2px 8px 3px;border-radius:5px;margin-bottom:3px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding-top:14px}
+.sum b{font-size:1.375rem}.sum>:nth-child(even){text-align:right}
+.sum .of{color:#b32020;font-weight:600}
+.off .ag span:not(.tag),.off .ag em{text-decoration:line-through;color:#767676}
+.off .tag{background:#767676}
+.paper em{font-style:normal}
+.paper button{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:20px;padding:11px;text-align:center;font-weight:700;border:2px solid #1c1c1c;border-radius:8px;cursor:pointer}
+.paper button:hover{background:#1c1c1c;color:#fff}
+.paper button:focus-visible{outline:3px solid #1c1c1c;outline-offset:3px}
+.laser{position:absolute;left:-14px;right:-14px;top:74px;height:8px;border-radius:2px;background:#c62828;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .laser{animation:scan 2.1s .5s cubic-bezier(.45,0,.5,1) both}
+  .tag{animation:pop .22s both}
+  .ag:nth-child(2) .tag{animation-delay:1.0s}.ag:nth-child(4) .tag{animation-delay:1.45s}.ag:nth-child(5) .tag{animation-delay:1.7s}
+}
+@keyframes scan{0%{opacity:0;top:74px}10%{opacity:1}85%{opacity:1}100%{opacity:0;top:410px}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+
+section{padding:72px 0;border-top:2px solid var(--line);scroll-margin-top:0}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px;padding:0;border:0}
+.pick legend{padding:0;margin-bottom:12px;color:var(--soft)}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;padding:10px 18px 11px;border:2px solid var(--line);border-radius:8px;font-weight:600;line-height:1.2}
+.pick input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.pick input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.steps{list-style:none;padding:0;counter-reset:s;max-width:46em}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 64px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:42px;font-size:2.5rem;line-height:1;font-weight:800;color:var(--green)}
+.steps p{color:var(--soft);margin-top:4px}
+.steps strong{color:var(--ink);font-weight:600}
+.js .steps[hidden]{display:none}
+.steps .btn{margin-top:14px;font-size:1.125rem;padding:15px 22px 16px}
+
+.shots{display:grid;gap:56px;margin-top:36px}
+.shots figure{display:grid;gap:16px}
+.shots figcaption{max-width:40em}
+.shots figcaption p{color:var(--soft)}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.duo>div{display:grid;gap:56px}
+
+.brands{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:28px 0 48px}
+.brands li{background:#c62828;color:#fff;font-weight:600;line-height:1.25;padding:5px 12px 6px;border-radius:6px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px}
+.qa p{margin-top:6px;color:var(--soft)}
+footer{padding-top:32px;padding-bottom:64px;color:var(--soft)}
+footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
+
+@media (max-width:940px){
+  .hero{grid-template-columns:1fr;padding:40px 0 64px;gap:56px}
+  .lead{margin-top:36px}
+  .receipt{width:min(372px,100%);margin:0 auto}
+  .duo,.qa{grid-template-columns:1fr}
+  .duo>figure{max-width:340px}
+}
+@media (max-width:560px){
+  main,footer{padding-left:20px;padding-right:20px}
+  body{font-size:1.125rem}
+  section{padding:56px 0}
+  .shots .wide{overflow-x:auto;margin:0 -20px;padding:0 20px}
+  .shots .wide img{width:720px;max-width:none}
+  .steps li{padding-left:50px}
+  .laser{left:-8px;right:-8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div>
+      <h1><svg class="logo" viewBox="8 -36 762 141" role="img" aria-label="Babišovo"><defs><clipPath id="a"><path d="M90.9 0h76v100h-76z"/></clipPath><mask id="m1" maskUnits="userSpaceOnUse" x="432.4" y="-3" width="106" height="106"><circle cx="485.4" cy="50" r="53" fill="#fff"/><g transform="rotate(42 485.4 50)"><path d="M459.4 -30h4v160h-4z"/><path d="M467.4 -30h9v160h-9z"/><path d="M479.4 -30h3v160h-3z"/><path d="M488.4 -30h5v160h-5z"/><path d="M496.4 -30h3v160h-3z"/><path d="M503.4 -30h8v160h-8z"/></g></mask><mask id="m2" maskUnits="userSpaceOnUse" x="652.7" y="-3" width="106" height="106"><circle cx="705.7" cy="50" r="53" fill="#fff"/><g transform="rotate(0 705.7 50)"><path d="M666.7 -30h4v160h-4z"/><path d="M675.7 -30h8v160h-8z"/><path d="M687.7 -30h3v160h-3z"/><path d="M697.7 -30h5v160h-5z"/><path d="M706.7 -30h10v160h-10z"/><path d="M721.7 -30h3v160h-3z"/><path d="M728.7 -30h6v160h-6z"/><path d="M740.7 -30h4v160h-4z"/></g></mask></defs><g fill="var(--green)"><path d="M40.7 26.2V38.4H49.7Q53.2 38.4 55.5 36.8Q57.8 35.2 57.8 31.8Q57.8 29 55.4 27.6Q52.9 26.2 49 26.2ZM40.7 60V73.6H50.7Q54.6 73.6 57.1 71.8Q59.6 70.1 59.6 66.7Q59.6 64.7 58.5 63.4Q57.5 62.2 55.9 61.4Q54.4 60.6 52.6 60.3Q50.8 60 49.3 60ZM74.7 48Q78.2 48.9 81.6 50.8Q85 52.7 87.7 55.6Q90.4 58.5 91.9 62.3Q93.5 66.1 93.5 70.8Q93.5 79 90.2 84.5Q86.8 90.1 81.4 93.6Q76 97 69 98.5Q62 100 54.6 100H9.3V0H50.4Q56.5 0 63.3 0.9Q70.2 1.9 76 4.6Q81.8 7.4 85.6 12.7Q89.4 18 89.4 26.6Q89.4 34.6 85.4 39.8Q81.3 45.1 74.7 47.6Z"/><g clip-path="url(#a)"><path d="M90.9 100H109.9L187.9 0H168.9z"/><path d="M115.9 100H120.9L198.9 0H193.9z"/><path d="M126.9 100H137.9L215.9 0H204.9z"/><path d="M143.9 100H147.9L225.9 0H221.9z"/></g><path d="M164.9 0h27v100h-27z"/><path d="M240.5 26.2V38.4H249.6Q253.1 38.4 255.3 36.8Q257.6 35.2 257.6 31.8Q257.6 29 255.2 27.6Q252.8 26.2 248.8 26.2ZM240.5 60V73.6H250.5Q254.5 73.6 257 71.8Q259.4 70.1 259.4 66.7Q259.4 64.7 258.4 63.4Q257.3 62.2 255.8 61.4Q254.2 60.6 252.4 60.3Q250.7 60 249.1 60ZM274.5 48Q278.1 48.9 281.5 50.8Q284.9 52.7 287.5 55.6Q290.2 58.5 291.8 62.3Q293.3 66.1 293.3 70.8Q293.3 79 290 84.5Q286.7 90.1 281.3 93.6Q275.8 97 268.8 98.5Q261.8 100 254.5 100H209.2V0H250.3Q256.3 0 263.2 0.9Q270 1.9 275.8 4.6Q281.6 7.4 285.4 12.7Q289.2 18 289.2 26.6Q289.2 34.6 285.2 39.8Q281.2 45.1 274.5 47.6Z"/><path d="M303 0H336.9V100H303Z"/><path d="M384.3 102.8Q378.2 102.8 372.4 101.8Q366.5 100.7 361.1 98.7Q355.6 96.6 350.8 93.9Q346 91.1 342.2 87.7L362.7 65.4Q366.2 69.2 372.1 72.2Q378 75.1 384.2 75.1Q387 75.1 389.3 74.2Q391.6 73.2 391.6 70.5Q391.6 69.1 390.9 68.1Q390.1 67.1 388.1 66Q386.1 65 382.7 63.7Q379.2 62.4 374 60.7Q368.9 59.1 364.3 56.7Q359.6 54.4 356 51Q352.4 47.6 350.3 42.9Q348.2 38.2 348.2 31.5Q348.2 22.2 352 15.7Q355.8 9.2 361.8 5Q367.8 0.9 375.3 -1Q382.8 -2.8 390.1 -2.8Q400 -2.8 410.2 1Q420.5 4.8 428.2 12L407.3 33.4Q403.9 29.1 399 26.9Q394.1 24.7 390.1 24.7Q386.4 24.7 384.2 25.8Q381.9 26.9 381.9 29.3Q381.9 31.5 384.2 32.6Q386.6 33.8 391.8 35.5Q397.2 37.2 403.1 39.4Q409 41.7 414 45.3Q419 48.9 422.3 54.1Q425.5 59.3 425.5 67.1Q425.5 76.1 421.9 82.8Q418.3 89.6 412.5 94Q406.6 98.4 399.3 100.6Q391.9 102.8 384.3 102.8Z"/><circle cx="485.4" cy="50" r="53" mask="url(#m1)"/><path d="M537.1 0H575.1L591.6 61.9H592.2L608 0H646L609.8 100H572.5Z"/><circle cx="705.7" cy="50" r="53" mask="url(#m2)"/></g><g fill="var(--red)"><path d="M358.8 -34h17l8 10 8-10h17l-15 24h-20z"/><rect x="643.7" y="42" width="124" height="16" rx="3"/></g></svg></h1>
+      <p class="motto">S úctou k účtence</p>
+      <p class="lead">Nakupujete na Rohlíku? Babišovo vám červeným štítkem označí výrobky, které patří pod značky Agrofertu.</p>
+      <div class="cta"><a class="btn" href="#navod">Nainstalovat</a><a href="https://github.com/kasparek-net/babisovo">Zdrojový kód na GitHubu</a></div>
+      <p class="note">Zdarma, pro Safari, Chrome, Edge, Brave a Firefox.</p>
+    </div>
+    <div class="receipt" id="receipt">
+      <div class="paper">
+        <header>Ukázkový nákup</header>
+        <ul>
+          <li><span>Banán 1 ks</span><em>7,84</em></li>
+          <li class="ag"><span class="tag">Agrofert · Olma</span><span>BIO jogurt bílý</span><em>17,01</em></li>
+          <li><span>Hollandia Selský jogurt</span><em>23,90</em></li>
+          <li class="ag"><span class="tag">Agrofert · Kostelecké uzeniny</span><span>Křemešník krájený</span><em>62,50</em></li>
+          <li class="ag"><span class="tag">Agrofert · Odkolek</span><span>Slovanský krajánek</span><em>34,90</em></li>
+        </ul>
+        <div class="sum" aria-live="polite"><b>Celkem</b><b id="total">146,15 Kč</b><span class="of">Z toho Agrofert</span><span class="of" id="share">114,41 Kč</span></div>
+        <button type="button" id="strike" aria-pressed="false">Vyškrtnout Agrofert</button>
+      </div>
+      <div class="laser"></div>
+    </div>
+  </div>
+
+  <section id="navod">
+    <h2>Instalace zabere pár minut</h2>
+    <form><fieldset class="pick"><legend>Kde nakupujete?</legend>
+      <label><input type="radio" name="p" value="mac" checked><span>Safari na Macu</span></label>
+      <label><input type="radio" name="p" value="ios"><span>iPhone a iPad</span></label>
+      <label><input type="radio" name="p" value="chrome"><span>Chrome, Edge, Brave</span></label>
+      <label><input type="radio" name="p" value="firefox"><span>Firefox</span></label>
+    </fieldset></form>
+
+    <ol class="steps" data-p="mac">
+      <li><h3>Stáhněte si Userscripts</h3><p>Je to bezplatná aplikace, která do Safari umí přidávat doplňky, jako je tenhle. <a href="https://apps.apple.com/app/userscripts/id1463298887">Otevřít v App Storu</a></p></li>
+      <li><h3>Zapněte ji v Safari</h3><p>Aplikaci jednou spusťte. Pak v Safari otevřete <strong>Nastavení → Rozšíření</strong>, zaškrtněte <strong>Userscripts</strong> a povolte ji pro web rohlik.cz, nebo pro všechny weby.</p></li>
+      <li><h3>Přidejte Babišovo</h3><p>Otevřete skript, klikněte na ikonu Userscripts vedle adresního řádku a potvrďte <strong>Install</strong>.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
+    </ol>
+    <ol class="steps" data-p="ios">
+      <li><h3>Stáhněte si Userscripts</h3><p>Je to bezplatná aplikace, která do Safari umí přidávat doplňky, jako je tenhle. <a href="https://apps.apple.com/app/userscripts/id1463298887">Otevřít v App Storu</a></p></li>
+      <li><h3>Vyberte složku pro skripty</h3><p>Aplikaci spusťte a nechte si nastavit složku, kam se budou skripty ukládat. Stačí jakákoli v iCloud Drivu nebo v telefonu.</p></li>
+      <li><h3>Zapněte ji v Safari</h3><p>V <strong>Nastavení → Aplikace → Safari → Rozšíření</strong> zapněte <strong>Userscripts</strong> a povolte ji pro web rohlik.cz, nebo pro všechny weby.</p></li>
+      <li><h3>Přidejte Babišovo</h3><p>Otevřete skript v Safari, klepněte na tlačítko nabídky v adresním řádku, vyberte <strong>Userscripts</strong> a potvrďte instalaci.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Otevřete Rohlík v Safari</h3><p>V aplikaci Rohlíku štítky neuvidíte, doplňky fungují jen v prohlížeči.</p></li>
+    </ol>
+    <ol class="steps" data-p="chrome">
+      <li><h3>Přidejte si Tampermonkey</h3><p>Je to bezplatné rozšíření, které do prohlížeče umí přidávat doplňky, jako je tenhle. <a href="https://www.tampermonkey.net/">Otevřít tampermonkey.net</a></p></li>
+      <li><h3>Povolte uživatelské skripty</h3><p>Na stránce <strong>chrome://extensions</strong> otevřete u Tampermonkey podrobnosti a zapněte <strong>Povolit uživatelské skripty</strong>. Bez toho štítky neuvidíte.</p></li>
+      <li><h3>Přidejte Babišovo</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
+    </ol>
+    <ol class="steps" data-p="firefox">
+      <li><h3>Přidejte si Tampermonkey</h3><p>Je to bezplatné rozšíření, které do prohlížeče umí přidávat doplňky, jako je tenhle. <a href="https://www.tampermonkey.net/">Otevřít tampermonkey.net</a></p></li>
+      <li><h3>Přidejte Babišovo</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Co na Rohlíku uvidíte</h2>
+    <div class="shots">
+      <figure><figcaption><h3>Štítek s názvem firmy</h3><p>Má vlastní řádek nad cenou, takže nezakrývá fotku ani tlačítko.</p></figcaption><div class="wide"><img src="img/vypis.webp" width="1600" height="538" alt="Výpis výrobků na Rohlíku, čtyři ze šesti mají červený štítek Agrofert" loading="lazy"></div></figure>
+      <figure><figcaption><h3>Výpis bez Agrofertu</h3><p>Nad výpisem klikněte na Skrýt. Volba platí i příště, dokud si výrobky zase nezobrazíte.</p></figcaption><div class="wide"><img src="img/skryto.webp" width="1600" height="538" alt="Stejný výpis po skrytí, zůstaly jen výrobky jiných značek" loading="lazy"></div></figure>
+      <div class="duo">
+        <div>
+          <figure><figcaption><h3>Detail výrobku</h3><p>Pozná i výrobky, u kterých firmu z názvu nevyčtete.</p></figcaption><img src="img/detail.webp" width="1600" height="741" alt="Detail Minutkového steaku z pečeně se štítkem Agrofert, Kostelecké uzeniny" loading="lazy"></figure>
+          <figure><figcaption><h3>Košík</h3><p>Poslední šance si to rozmyslet.</p></figcaption><img src="img/kosik.webp" width="1600" height="351" alt="Jogurt Olma v košíku se štítkem Agrofert" loading="lazy"></figure>
+        </div>
+        <figure><figcaption><h3>Mobil</h3></figcaption><img src="img/mobil.webp" width="780" height="1688" alt="Výpis jogurtů se štítky na mobilu" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Které značky pozná</h2>
+    <ul class="brands"><li>Penam</li><li>Odkolek</li><li>Vodňanské kuře</li><li>Vodňanská kachna</li><li>Kostelecké uzeniny</li><li>Krahulík</li><li>Kmotr</li><li>Hyza</li><li>Olma</li><li>Florian</li><li>Pierot</li><li>Tatra</li><li>Mlékárna Hlinsko</li><li>Golden Toast</li></ul>
+    <div class="qa">
+      <div><h3>Když štítek chybí, není to Agrofert?</h3><p>Jisté to není. U privátních značek, jako jsou Dacello nebo Yutto, a u zboží bez značky Rohlík výrobce neuvádí. Babišovo je proto nechá bez štítku.</p></div>
+      <div><h3>Odkud seznam je?</h3><p>Firmy jsou ověřené v <a href="https://www.agrofert.cz/sites/default/files/agrofert_vyrocni-zprava-2025-konsolidovana.pdf">konsolidované výroční zprávě Agrofertu za rok 2025</a>. Chybí vám tam značka? <a href="https://github.com/kasparek-net/babisovo/issues">Napište na GitHub</a>.</p></div>
+      <div><h3>Co se děje s mými daty?</h3><p>Nic. Skript se ptá jen samotného Rohlíku na značku výrobků, které máte na obrazovce. Nikam jinam nic neposílá a v prohlížeči si pamatuje jen to, jestli chcete výrobky skrývat.</p></div>
+      <div><h3>Jak se aktualizuje?</h3><p>Nové verze si z GitHubu stáhne Userscripts i Tampermonkey. V Userscripts můžete kontrolu spustit i ručně přes Check for updates.</p></div>
+    </div>
+  </section>
+</main>
+<footer><p>Logo je parodie. Projekt nesouvisí s holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje. Kód je pod licencí MIT na <a href="https://github.com/kasparek-net/babisovo">GitHubu</a>.</p></footer>
+<script>
+document.documentElement.classList.add('js');
+const radios=[...document.querySelectorAll('input[name=p]')];
+const show=()=>{const v=radios.find(r=>r.checked).value;document.querySelectorAll('.steps').forEach(s=>s.hidden=s.dataset.p!==v)};
+const ua=navigator.userAgent;
+const guess=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Firefox/.test(ua)?'firefox':/Chrome|Edg/.test(ua)?'chrome':'mac';
+radios.forEach(r=>{r.checked=r.value===guess;r.addEventListener('change',show)});show();
+const strike=document.getElementById('strike');
+strike.addEventListener('click',()=>{
+  const off=document.getElementById('receipt').classList.toggle('off');
+  strike.setAttribute('aria-pressed',off);
+  strike.textContent=off?'Vrátit zpátky':'Vyškrtnout Agrofert';
+  document.getElementById('total').textContent=off?'31,74\u00a0Kč':'146,15\u00a0Kč';
+  document.getElementById('share').textContent=off?'0,00\u00a0Kč':'114,41\u00a0Kč';
+});
+</script>
+</body>
+</html>
