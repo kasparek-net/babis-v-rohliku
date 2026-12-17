@@ -1,4 +1,4 @@
-![Babišovo označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png)
+![Babišovo označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png?v=2)
 
 # Babišovo
 
@@ -40,6 +40,10 @@ Podle značky, kterou u produktu uvádí Rohlík. Seznam značek je v `BRANDS` v
 ## Vývoj
 
 `node --test test/owner.test.js`
+
+## Parodie
+
+Logo je parodie. Projekt nesouvisí s holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje.
 
 ## Inspirace
 
