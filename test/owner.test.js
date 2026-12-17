@@ -14,7 +14,7 @@ test("recognises Agrofert brands as Rohlik spells them", () => {
   assert.equal(owner("Vodňanské kuře", "Smažené kuřecí nugetky Safari"), "Vodňanská drůbež");
   assert.equal(owner("Tatra", "Tatra Salko"), "Mlékárna Hlinsko");
   assert.equal(owner("Florian", "Olma Florian smetanový jogurt"), "Olma");
-  assert.equal(owner("Odkolek", "Odkolek Chléb Šumava"), "United Bakeries");
+  assert.equal(owner("Odkolek", "Odkolek Chléb Šumava"), "Odkolek");
 });
 
 test("ignores similarly named and unrelated brands", () => {

@@ -4,8 +4,9 @@
 // @namespace    https://github.com/kasparek-net
 // @description  Labels products made by Agrofert companies on Rohlik.cz.
 // @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt.
-// @version      1.0.0
+// @version      1.0.1
 // @license      MIT
+// @icon         https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/icon.png
 // @homepageURL  https://github.com/kasparek-net/babisovo
 // @updateURL    https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js
 // @downloadURL  https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js
@@ -22,7 +23,7 @@
   // Brand => company, checked against the Agrofert consolidated annual report 2025.
   const BRANDS = {
     'penam': 'Penam',
-    'odkolek': 'United Bakeries',
+    'odkolek': 'Odkolek',
     'united bakeries': 'United Bakeries',
     'zelena louka': 'Pekárna Zelená louka',
     'lieken': 'Lieken',
