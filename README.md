@@ -1,4 +1,4 @@
-![Babišovo označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png?v=2)
+![Babišovo označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png?v=3)
 
 # Babišovo
 
