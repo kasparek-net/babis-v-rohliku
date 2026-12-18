@@ -3,8 +3,8 @@
 // @name:en      Agrofert labels for Rohlik.cz
 // @namespace    https://github.com/kasparek-net
 // @description  Labels products made by Agrofert companies on Rohlik.cz.
-// @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt.
-// @version      1.0.4
+// @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt. Přepínač je v menu účtu.
+// @version      1.1.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/icon.png?v=4
 // @homepageURL  https://github.com/kasparek-net/babisovo
@@ -52,7 +52,10 @@
     return key ? BRANDS[key] : null;
   }
 
-  const HIDE_KEY = 'babisovo-hide';
+  const MODE_KEY = 'babisovo-mode';
+  const MODES = [['label', 'Označit'], ['hide', 'Skrýt'], ['off', 'Vypnout']];
+  // Phosphor Icons "tag-fill", MIT license
+  const TAG_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path fill="var(--color-icon-primary, currentColor)" d="M243.31 136L144 36.69A15.86 15.86 0 0 0 132.69 32H40a8 8 0 0 0-8 8v92.69A15.86 15.86 0 0 0 36.69 144L136 243.31a16 16 0 0 0 22.63 0l84.68-84.68a16 16 0 0 0 0-22.63M84 96a12 12 0 1 1 12-12a12 12 0 0 1-12 12"/></svg>';
   const owners = new Map();
   const root = document.documentElement;
 
@@ -60,18 +63,58 @@
   style.textContent = `
     [data-babisovo]::before{content:"Agrofert · " attr(data-babisovo);display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 4px;padding:2px 7px;border-radius:5px;background:#c62828;color:#fff;font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
     h1[data-babisovo]::before{font-size:14px;margin-bottom:8px;padding:3px 9px}
-    html[data-babisovo-hide] [data-test="products-grid"] div:has(> [data-babisovo-card]){display:none}
+    html[data-babisovo-mode="off"] [data-babisovo]::before{content:none}
+    html[data-babisovo-mode="hide"] [data-test="products-grid"] div:has(> [data-babisovo-card]){display:none}
     #babisovo-bar{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:inherit}
     #babisovo-bar button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline}
     #babisovo-bar button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   `;
   document.head.appendChild(style);
 
-  const setHide = on => {
-    root.toggleAttribute('data-babisovo-hide', on);
-    localStorage.setItem(HIDE_KEY, on ? '1' : '');
-  };
-  setHide(!!localStorage.getItem(HIDE_KEY));
+  let mode = localStorage.getItem(MODE_KEY) || (localStorage.getItem('babisovo-hide') ? 'hide' : 'label');
+  if (!MODES.some(([m]) => m === mode)) mode = 'label';
+  root.dataset.babisovoMode = mode;
+
+  function setMode(m) {
+    mode = m;
+    root.dataset.babisovoMode = m;
+    localStorage.setItem(MODE_KEY, m);
+    localStorage.removeItem('babisovo-hide');
+    renderMenu();
+    run();
+  }
+
+  // A row in Rohlik's account menu, styled like the "Vzhled" (theme) row above it.
+  function renderMenu() {
+    const themeRow = document.querySelector('[data-test="user-box-theme-light"]')?.parentElement?.parentElement;
+    if (!themeRow) return;
+    let row = document.getElementById('babisovo-menu');
+    if (!row) {
+      const [icon, label, group] = themeRow.children;
+      const text = document.querySelector('[data-test="user-box-language-cz"] span')?.className || '';
+      row = document.createElement('div');
+      row.id = 'babisovo-menu';
+      row.className = themeRow.className;
+      row.innerHTML = `<span class="${icon?.className || ''}">${TAG_ICON}</span><span class="${label?.className || ''}">Agrofert</span><div class="${group?.className || ''}" role="group" aria-label="Výrobky Agrofertu"></div>`;
+      for (const [m, name] of MODES) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.mode = m;
+        b.innerHTML = `<span class="${text}">${name}</span>`;
+        b.addEventListener('click', () => setMode(m));
+        row.lastElementChild.append(b);
+      }
+    }
+    if (themeRow.nextElementSibling !== row) themeRow.after(row);
+    const active = themeRow.querySelector('button[aria-pressed="true"]')?.className || '';
+    const idle = themeRow.querySelector('button[aria-pressed="false"]')?.className || '';
+    for (const b of row.querySelectorAll('button')) {
+      const on = b.dataset.mode === mode;
+      b.setAttribute('aria-pressed', on);
+      const cls = on ? active : idle;
+      if (b.className !== cls) b.className = cls;
+    }
+  }
 
   // Product URLs are /123-name, dialogs opened from the cart use ?productPopup=123-name.
   const idFrom = s => s?.match(/(?:^\/|[?&]productPopup=)(\d+)-/)?.[1];
@@ -111,18 +154,17 @@
     const grid = document.querySelector('[data-test="products-grid"]');
     const n = grid ? grid.querySelectorAll('[data-babisovo-card]').length : 0;
     let bar = document.getElementById('babisovo-bar');
-    if (!n) return bar?.remove();
+    if (!n || mode === 'off') return bar?.remove();
     if (!bar) {
       bar = document.createElement('div');
       bar.id = 'babisovo-bar';
       bar.innerHTML = '<span></span><button type="button"></button>';
       bar.querySelector('button').addEventListener('click', () => {
-        setHide(!root.hasAttribute('data-babisovo-hide'));
-        renderBar();
+        setMode(mode === 'hide' ? 'label' : 'hide');
       });
     }
     if (bar.nextElementSibling !== grid) grid.before(bar);
-    const hidden = root.hasAttribute('data-babisovo-hide');
+    const hidden = mode === 'hide';
     const text = `${hidden ? 'Skryté výrobky' : 'Výrobky'} Agrofertu: ${n}`;
     const [span, btn] = bar.children;
     if (span.textContent !== text) span.textContent = text;
@@ -137,6 +179,8 @@
     if (busy || document.hidden) return;
     busy = true;
     try {
+      renderMenu();
+      if (mode === 'off') return renderBar();
       const missing = [...new Set(findProducts().map(p => p[0]))].filter(id => !owners.has(id));
       if (missing.length && Date.now() >= retryAt) {
         await load(missing).catch(() => { retryAt = Date.now() + 30000; });
@@ -151,6 +195,10 @@
       busy = false;
     }
   }
+
+  new MutationObserver(() => {
+    if (!document.getElementById('babisovo-menu')) renderMenu();
+  }).observe(document.body, { childList: true, subtree: true });
 
   run();
   setInterval(run, 1000);
