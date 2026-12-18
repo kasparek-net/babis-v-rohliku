@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Babišovo: označí na Rohlíku značky Agrofertu</title>
+<title>Babiš v Rohlíku: označí na Rohlíku značky Agrofertu</title>
 <meta name="description" content="Doplněk do Safari, Chromu a Firefoxu, který na Rohlíku označí výrobky firem z holdingu Agrofert. Zdarma a s otevřeným kódem.">
 <link rel="canonical" href="https://kasparek-net.github.io/babisovo/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kasparek-net.github.io/babisovo/">
-<meta property="og:title" content="Babišovo: s úctou k účtence">
+<meta property="og:title" content="Babiš v Rohlíku: s úctou k účtence">
 <meta property="og:description" content="Označí na Rohlíku značky Agrofertu.">
 <meta property="og:image" content="https://kasparek-net.github.io/babisovo/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,8 +17,8 @@
 <link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Jost;font-weight:400 800;font-display:swap;src:url(jost.woff2) format("woff2")}
-:root{color-scheme:light dark;--ground:#e4ebe6;--ink:#16241b;--soft:#4b5c51;--green:#4f8a2a;--deep:#3c6d1e;--red:#c62828;--line:#c3cfc6;--panel:#f3f7f4;--focus:#16241b}
-@media (prefers-color-scheme:dark){:root{--ground:#13211a;--ink:#eaf1ec;--soft:#a9bbb0;--green:#7cb84f;--deep:#a5d67d;--red:#e5484a;--line:#2f4438;--panel:#1b2d23;--focus:#fff}}
+:root{color-scheme:light dark;--mark:#24512b;--ground:#e4ebe6;--ink:#16241b;--soft:#4b5c51;--green:#4f8a2a;--deep:#3c6d1e;--red:#c62828;--line:#c3cfc6;--panel:#f3f7f4;--focus:#16241b}
+@media (prefers-color-scheme:dark){:root{--mark:#a5d67d;--ground:#13211a;--ink:#eaf1ec;--soft:#a9bbb0;--green:#7cb84f;--deep:#a5d67d;--red:#e5484a;--line:#2f4438;--panel:#1b2d23;--focus:#fff}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 1.1875rem/1.55 Jost,"Avenir Next",sans-serif}
@@ -30,7 +30,9 @@ h2{font-size:clamp(2rem,4.4vw,3rem);line-height:1.08;font-weight:700;letter-spac
 h3{font-size:1.375rem;line-height:1.25;font-weight:700}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:40px 72px;padding:64px 0 88px;align-items:start}
-.logo{display:block;width:100%;overflow:visible}
+.logo{display:flex;align-items:flex-end;gap:.12em;font-size:clamp(2.9rem,13.4vw,6.3rem);font-weight:800;line-height:.86;letter-spacing:-.045em;color:var(--mark)}
+.logo span{padding-bottom:.04em}
+.logo img{width:auto;height:2.5em;flex:none}
 .motto{margin-top:20px;color:var(--deep);font-weight:700;font-size:clamp(1.375rem,2.6vw,1.875rem);line-height:1.1}
 .lead{margin-top:56px;font-size:clamp(1.5rem,2.7vw,2rem);line-height:1.28;font-weight:500;max-width:21em;text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
@@ -116,9 +118,9 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
 <main>
   <div class="hero">
     <div>
-      <h1><svg class="logo" viewBox="8 -36 762 141" role="img" aria-label="Babišovo"><defs><clipPath id="a"><path d="M90.9 0h76v100h-76z"/></clipPath><mask id="m1" maskUnits="userSpaceOnUse" x="432.4" y="-3" width="106" height="106"><circle cx="485.4" cy="50" r="53" fill="#fff"/><g transform="rotate(42 485.4 50)"><path d="M459.4 -30h4v160h-4z"/><path d="M467.4 -30h9v160h-9z"/><path d="M479.4 -30h3v160h-3z"/><path d="M488.4 -30h5v160h-5z"/><path d="M496.4 -30h3v160h-3z"/><path d="M503.4 -30h8v160h-8z"/></g></mask><mask id="m2" maskUnits="userSpaceOnUse" x="652.7" y="-3" width="106" height="106"><circle cx="705.7" cy="50" r="53" fill="#fff"/><g transform="rotate(0 705.7 50)"><path d="M666.7 -30h4v160h-4z"/><path d="M675.7 -30h8v160h-8z"/><path d="M687.7 -30h3v160h-3z"/><path d="M697.7 -30h5v160h-5z"/><path d="M706.7 -30h10v160h-10z"/><path d="M721.7 -30h3v160h-3z"/><path d="M728.7 -30h6v160h-6z"/><path d="M740.7 -30h4v160h-4z"/></g></mask></defs><g fill="var(--green)"><path d="M40.7 26.2V38.4H49.7Q53.2 38.4 55.5 36.8Q57.8 35.2 57.8 31.8Q57.8 29 55.4 27.6Q52.9 26.2 49 26.2ZM40.7 60V73.6H50.7Q54.6 73.6 57.1 71.8Q59.6 70.1 59.6 66.7Q59.6 64.7 58.5 63.4Q57.5 62.2 55.9 61.4Q54.4 60.6 52.6 60.3Q50.8 60 49.3 60ZM74.7 48Q78.2 48.9 81.6 50.8Q85 52.7 87.7 55.6Q90.4 58.5 91.9 62.3Q93.5 66.1 93.5 70.8Q93.5 79 90.2 84.5Q86.8 90.1 81.4 93.6Q76 97 69 98.5Q62 100 54.6 100H9.3V0H50.4Q56.5 0 63.3 0.9Q70.2 1.9 76 4.6Q81.8 7.4 85.6 12.7Q89.4 18 89.4 26.6Q89.4 34.6 85.4 39.8Q81.3 45.1 74.7 47.6Z"/><g clip-path="url(#a)"><path d="M90.9 100H109.9L187.9 0H168.9z"/><path d="M115.9 100H120.9L198.9 0H193.9z"/><path d="M126.9 100H137.9L215.9 0H204.9z"/><path d="M143.9 100H147.9L225.9 0H221.9z"/></g><path d="M164.9 0h27v100h-27z"/><path d="M240.5 26.2V38.4H249.6Q253.1 38.4 255.3 36.8Q257.6 35.2 257.6 31.8Q257.6 29 255.2 27.6Q252.8 26.2 248.8 26.2ZM240.5 60V73.6H250.5Q254.5 73.6 257 71.8Q259.4 70.1 259.4 66.7Q259.4 64.7 258.4 63.4Q257.3 62.2 255.8 61.4Q254.2 60.6 252.4 60.3Q250.7 60 249.1 60ZM274.5 48Q278.1 48.9 281.5 50.8Q284.9 52.7 287.5 55.6Q290.2 58.5 291.8 62.3Q293.3 66.1 293.3 70.8Q293.3 79 290 84.5Q286.7 90.1 281.3 93.6Q275.8 97 268.8 98.5Q261.8 100 254.5 100H209.2V0H250.3Q256.3 0 263.2 0.9Q270 1.9 275.8 4.6Q281.6 7.4 285.4 12.7Q289.2 18 289.2 26.6Q289.2 34.6 285.2 39.8Q281.2 45.1 274.5 47.6Z"/><path d="M303 0H336.9V100H303Z"/><path d="M384.3 102.8Q378.2 102.8 372.4 101.8Q366.5 100.7 361.1 98.7Q355.6 96.6 350.8 93.9Q346 91.1 342.2 87.7L362.7 65.4Q366.2 69.2 372.1 72.2Q378 75.1 384.2 75.1Q387 75.1 389.3 74.2Q391.6 73.2 391.6 70.5Q391.6 69.1 390.9 68.1Q390.1 67.1 388.1 66Q386.1 65 382.7 63.7Q379.2 62.4 374 60.7Q368.9 59.1 364.3 56.7Q359.6 54.4 356 51Q352.4 47.6 350.3 42.9Q348.2 38.2 348.2 31.5Q348.2 22.2 352 15.7Q355.8 9.2 361.8 5Q367.8 0.9 375.3 -1Q382.8 -2.8 390.1 -2.8Q400 -2.8 410.2 1Q420.5 4.8 428.2 12L407.3 33.4Q403.9 29.1 399 26.9Q394.1 24.7 390.1 24.7Q386.4 24.7 384.2 25.8Q381.9 26.9 381.9 29.3Q381.9 31.5 384.2 32.6Q386.6 33.8 391.8 35.5Q397.2 37.2 403.1 39.4Q409 41.7 414 45.3Q419 48.9 422.3 54.1Q425.5 59.3 425.5 67.1Q425.5 76.1 421.9 82.8Q418.3 89.6 412.5 94Q406.6 98.4 399.3 100.6Q391.9 102.8 384.3 102.8Z"/><circle cx="485.4" cy="50" r="53" mask="url(#m1)"/><path d="M537.1 0H575.1L591.6 61.9H592.2L608 0H646L609.8 100H572.5Z"/><circle cx="705.7" cy="50" r="53" mask="url(#m2)"/></g><g fill="var(--red)"><path d="M358.8 -34h17l8 10 8-10h17l-15 24h-20z"/><rect x="643.7" y="42" width="124" height="16" rx="3"/></g></svg></h1>
+      <h1 class="logo"><span>babiš<br>v&nbsp;rohlíku</span><img src="img/kolaz.webp" width="726" height="1196" alt=""></h1>
       <p class="motto">S úctou k účtence</p>
-      <p class="lead">Nakupujete na Rohlíku? Babišovo vám červeným štítkem označí výrobky, které patří pod značky Agrofertu.</p>
+      <p class="lead">Nakupujete na Rohlíku? Babiš v&nbsp;Rohlíku vám červeným štítkem označí výrobky, které patří pod značky Agrofertu.</p>
       <div class="cta"><a class="btn" href="#navod">Nainstalovat</a><a href="https://github.com/kasparek-net/babisovo">Zdrojový kód na GitHubu</a></div>
       <p class="note">Zdarma, pro Safari, Chrome, Edge, Brave a Firefox.</p>
     </div>
@@ -151,25 +153,25 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
     <ol class="steps" data-p="mac">
       <li><h3>Stáhněte si Userscripts</h3><p>Je to bezplatná aplikace, která do Safari umí přidávat doplňky, jako je tenhle. <a href="https://apps.apple.com/app/userscripts/id1463298887">Otevřít v App Storu</a></p></li>
       <li><h3>Zapněte ji v Safari</h3><p>Aplikaci jednou spusťte. Pak v Safari otevřete <strong>Nastavení → Rozšíření</strong>, zaškrtněte <strong>Userscripts</strong> a povolte ji pro web rohlik.cz, nebo pro všechny weby.</p></li>
-      <li><h3>Přidejte Babišovo</h3><p>Přejděte na skript, otevřete ikonu Userscripts vedle adresního řádku a klikněte na <strong>Install</strong>.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Přidejte Babiše do Rohlíku</h3><p>Přejděte na skript, otevřete ikonu Userscripts vedle adresního řádku a klikněte na <strong>Install</strong>.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
       <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
     </ol>
     <ol class="steps" data-p="ios">
       <li><h3>Stáhněte si Userscripts</h3><p>Je to bezplatná aplikace, která do Safari umí přidávat doplňky, jako je tenhle. <a href="https://apps.apple.com/app/userscripts/id1463298887">Otevřít v App Storu</a></p></li>
       <li><h3>Vyberte složku pro skripty</h3><p>Aplikaci spusťte a nechte si nastavit složku, kam se budou skripty ukládat. Stačí jakákoli v iCloud Drivu nebo v telefonu.</p></li>
       <li><h3>Zapněte ji v Safari</h3><p>V <strong>Nastavení → Aplikace → Safari → Rozšíření</strong> zapněte <strong>Userscripts</strong> a povolte ji pro web rohlik.cz, nebo pro všechny weby.</p></li>
-      <li><h3>Přidejte Babišovo</h3><p>Otevřete skript v Safari, klepněte na tlačítko nabídky v adresním řádku, vyberte <strong>Userscripts</strong> a povolte instalaci.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Přidejte Babiše do Rohlíku</h3><p>Otevřete skript v Safari, klepněte na tlačítko nabídky v adresním řádku, vyberte <strong>Userscripts</strong> a povolte instalaci.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
       <li><h3>Otevřete Rohlík v Safari</h3><p>V aplikaci Rohlíku štítky neuvidíte, doplňky fungují jen v prohlížeči.</p></li>
     </ol>
     <ol class="steps" data-p="chrome">
       <li><h3>Přidejte si Tampermonkey</h3><p>Je to bezplatné rozšíření, které do prohlížeče umí přidávat doplňky, jako je tenhle. <a href="https://www.tampermonkey.net/">Otevřít tampermonkey.net</a></p></li>
       <li><h3>Povolte uživatelské skripty</h3><p>Na stránce <strong>chrome://extensions</strong> otevřete u Tampermonkey podrobnosti a zapněte <strong>Povolit uživatelské skripty</strong>. Bez toho štítky neuvidíte.</p></li>
-      <li><h3>Přidejte Babišovo</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Přidejte Babiše do Rohlíku</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
       <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
     </ol>
     <ol class="steps" data-p="firefox">
       <li><h3>Přidejte si Tampermonkey</h3><p>Je to bezplatné rozšíření, které do prohlížeče umí přidávat doplňky, jako je tenhle. <a href="https://www.tampermonkey.net/">Otevřít tampermonkey.net</a></p></li>
-      <li><h3>Přidejte Babišovo</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
+      <li><h3>Přidejte Babiše do Rohlíku</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js">Otevřít skript</a></li>
       <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
     </ol>
   </section>
@@ -193,14 +195,14 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
     <h2>Které značky pozná</h2>
     <ul class="brands"><li>Penam</li><li>Odkolek</li><li>Vodňanské kuře</li><li>Vodňanská kachna</li><li>Kostelecké uzeniny</li><li>Krahulík</li><li>Kmotr</li><li>Hyza</li><li>Olma</li><li>Florian</li><li>Pierot</li><li>Tatra</li><li>Mlékárna Hlinsko</li><li>Golden Toast</li></ul>
     <div class="qa">
-      <div><h3>Když štítek chybí, není to Agrofert?</h3><p>Jisté to není. U privátních značek, jako jsou Dacello nebo Yutto, a u zboží bez značky Rohlík výrobce neuvádí. Babišovo je proto nechá bez štítku.</p></div>
+      <div><h3>Když štítek chybí, není to Agrofert?</h3><p>Jisté to není. U privátních značek, jako jsou Dacello nebo Yutto, a u zboží bez značky Rohlík výrobce neuvádí. Doplněk je proto nechá bez štítku.</p></div>
       <div><h3>Odkud seznam je?</h3><p>Firmy jsou ověřené v <a href="https://www.agrofert.cz/sites/default/files/agrofert_vyrocni-zprava-2025-konsolidovana.pdf">konsolidované výroční zprávě Agrofertu za rok 2025</a>. Chybí vám tam značka? <a href="https://github.com/kasparek-net/babisovo/issues">Napište na GitHub</a>.</p></div>
       <div><h3>Co se děje s mými daty?</h3><p>Nic. Skript se ptá jen samotného Rohlíku na značku výrobků, které máte na obrazovce. Nikam jinam nic neposílá a v prohlížeči si pamatuje jen to, jestli chcete výrobky skrývat.</p></div>
       <div><h3>Jak se aktualizuje?</h3><p>Nové verze si z GitHubu stáhne Userscripts i Tampermonkey. V Userscripts můžete kontrolu spustit i ručně přes Check for updates.</p></div>
     </div>
   </section>
 </main>
-<footer><p>Logo je parodie. Projekt nesouvisí s holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje. Kód je pod licencí MIT na <a href="https://github.com/kasparek-net/babisovo">GitHubu</a>.</p></footer>
+<footer><p>Koláž je parodie. Projekt nesouvisí s&nbsp;Andrejem Babišem, holdingem Agrofert ani s&nbsp;Rohlíkem a&nbsp;nikdo z&nbsp;nich ho nepodporuje. Kód je pod licencí MIT na <a href="https://github.com/kasparek-net/babisovo">GitHubu</a>. Koláž vychází z&nbsp;fotky <a href="https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_v_roce_2020_(cropped).jpg">Andrej Babiš v&nbsp;roce 2020</a> od Lucie Bartoš (Wikimedia Commons), je upravená a&nbsp;stejně jako originál pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a>. Název si půjčuje od staršího doplňku <a href="https://github.com/JanPetr/babis-v-rohliku">Babiš v&nbsp;Rohlíku</a> Jana Petra.</p></footer>
 <script>
 document.documentElement.classList.add('js');
 const radios=[...document.querySelectorAll('input[name=p]')];

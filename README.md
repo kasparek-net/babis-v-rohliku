@@ -1,6 +1,6 @@
-![Babišovo označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png?v=3)
+![Babiš v Rohlíku označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png?v=4)
 
-# Babišovo
+# Babiš v Rohlíku
 
 Userscript, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem z holdingu Agrofert. Štítek s názvem firmy je ve výpisech, v detailu i v košíku a nic nezakrývá. Nad výpisem jde označené výrobky skrýt.
 
@@ -43,10 +43,12 @@ Podle značky, kterou u produktu uvádí Rohlík. Seznam značek je v `BRANDS` v
 
 `node --test test/owner.test.js`
 
-## Parodie
+## Parodie a licence
 
-Logo je parodie. Projekt nesouvisí s holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje.
+Koláž je parodie. Projekt nesouvisí s Andrejem Babišem, holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje.
+
+Kód je pod licencí MIT. Koláž v obrázcích (`screenshots/banner.png`, `screenshots/icon.png`, `docs/img/kolaz.webp`, `docs/img/icon.png`, `docs/img/og.jpg`) vychází z fotky [Andrej Babiš v roce 2020](https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_v_roce_2020_(cropped).jpg) od Lucie Bartoš z Wikimedia Commons. Fotka je upravená (vyříznutá a vložená do rohlíku) a koláž je stejně jako originál pod licencí [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.cs).
 
 ## Inspirace
 
-[Nakupuj bez Andreje](https://github.com/ReadyPlayerNaN/nakupuj-bez-andreje) (Pavel Žák) a [Babiš v Rohlíku](https://github.com/JanPetr/babis-v-rohliku) (Jan Petr).
+[Nakupuj bez Andreje](https://github.com/ReadyPlayerNaN/nakupuj-bez-andreje) (Pavel Žák) a [Babiš v Rohlíku](https://github.com/JanPetr/babis-v-rohliku) (Jan Petr), od kterého si tenhle projekt půjčil i název.
