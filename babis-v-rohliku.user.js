@@ -4,7 +4,7 @@
 // @namespace    https://github.com/kasparek-net
 // @description  Labels products made by Agrofert companies on Rohlik.cz.
 // @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt. Přepínač je v menu účtu.
-// @version      1.1.1
+// @version      1.1.2
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/icon.png?v=5
 // @homepageURL  https://github.com/kasparek-net/babis-v-rohliku
@@ -95,11 +95,13 @@
       row = document.createElement('div');
       row.id = 'babisovo-menu';
       row.className = themeRow.className;
-      row.innerHTML = `<span class="${icon?.className || ''}">${TAG_ICON}</span><span class="${label?.className || ''}">Agrofert</span><div class="${group?.className || ''}" role="group" aria-label="Výrobky Agrofertu"></div>`;
+      row.style.cssText = 'flex-wrap:wrap;row-gap:8px';
+      row.innerHTML = `<span class="${icon?.className || ''}">${TAG_ICON}</span><span class="${label?.className || ''}" style="white-space:nowrap">Babiš v Rohlíku</span><div class="${group?.className || ''}" style="flex-basis:100%;padding-left:24px" role="group" aria-label="Babiš v Rohlíku: výrobky Agrofertu"></div>`;
       for (const [m, name] of MODES) {
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.mode = m;
+        b.style.flex = '1';
         b.innerHTML = `<span class="${text}">${name}</span>`;
         b.addEventListener('click', () => setMode(m));
         row.lastElementChild.append(b);
