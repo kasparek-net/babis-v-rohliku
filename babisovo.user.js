@@ -4,12 +4,12 @@
 // @namespace    https://github.com/kasparek-net
 // @description  Labels products made by Agrofert companies on Rohlik.cz.
 // @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt. Přepínač je v menu účtu.
-// @version      1.1.0
+// @version      1.1.1
 // @license      MIT
-// @icon         https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/icon.png?v=4
-// @homepageURL  https://github.com/kasparek-net/babisovo
-// @updateURL    https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js
-// @downloadURL  https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js
+// @icon         https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/icon.png?v=5
+// @homepageURL  https://github.com/kasparek-net/babis-v-rohliku
+// @updateURL    https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js
+// @downloadURL  https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js
 // @match        https://www.rohlik.cz/*
 // @run-at       document-idle
 // @noframes

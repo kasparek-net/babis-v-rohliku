@@ -1,41 +1,41 @@
-![Babiš v Rohlíku označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/banner.png?v=4)
+![Babiš v Rohlíku označí na Rohlíku značky Agrofertu](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/banner.png?v=4)
 
 # Babiš v Rohlíku
 
 Userscript, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem z holdingu Agrofert. Štítek s názvem firmy je ve výpisech, v detailu i v košíku a nic nezakrývá. Nad výpisem jde označené výrobky skrýt. V menu účtu na Rohlíku přibude řádek **Agrofert** s volbami Označit, Skrýt a Vypnout.
 
-**Web s návodem krok za krokem: [kasparek-net.github.io/babisovo](https://kasparek-net.github.io/babisovo/)**
+**Web s návodem krok za krokem: [kasparek-net.github.io/babis-v-rohliku](https://kasparek-net.github.io/babis-v-rohliku/)**
 
 ## Jak to vypadá
 
 **Ve výpisu** má každý označený výrobek štítek s firmou:
 
-![Výpis se štítky](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/vypis.png)
+![Výpis se štítky](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/vypis.png)
 
 **Po kliknutí na Skrýt** zůstane jen zbytek. Volba se pamatuje:
 
-![Výpis se skrytými výrobky](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/skryto.png)
+![Výpis se skrytými výrobky](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/skryto.png)
 
 **V detailu** je firma vidět i tam, kde ji název výrobku neprozradí:
 
-![Detail výrobku](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/detail.png)
+![Detail výrobku](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/detail.png)
 
 **V košíku** je poslední šance si to rozmyslet:
 
-![Košík](https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/kosik.png)
+![Košík](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/kosik.png)
 
 **Na mobilu:**
 
-<img src="https://raw.githubusercontent.com/kasparek-net/babisovo/main/screenshots/mobil.png" width="320" alt="Výpis na mobilu">
+<img src="https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/mobil.png" width="320" alt="Výpis na mobilu">
 
 ## Instalace
 
 1. Nainstaluj správce userscriptů: [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) pro Safari, nebo [Tampermonkey](https://www.tampermonkey.net/) pro Chrome a Firefox.
-2. Otevři [babisovo.user.js](https://raw.githubusercontent.com/kasparek-net/babisovo/main/babisovo.user.js) a potvrď instalaci.
+2. Otevři [babis-v-rohliku.user.js](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js) a potvrď instalaci.
 
 ## Jak to pozná
 
-Podle značky, kterou u produktu uvádí Rohlík. Seznam značek je v `BRANDS` v `babisovo.user.js`, firmy jsou ověřené proti konsolidované výroční zprávě Agrofertu za rok 2025.
+Podle značky, kterou u produktu uvádí Rohlík. Seznam značek je v `BRANDS` v `babis-v-rohliku.user.js`, firmy jsou ověřené proti konsolidované výroční zprávě Agrofertu za rok 2025.
 
 **Výrobek bez štítku nemusí být mimo Agrofert.** U privátních značek (Dacello, Yutto, Rohlík Delikatesy…) a u zboží bez značky Rohlík výrobce neuvádí, skript je proto neoznačí.
 
@@ -52,3 +52,5 @@ Kód je pod licencí MIT. Koláž v obrázcích (`screenshots/banner.png`, `scre
 ## Inspirace
 
 [Nakupuj bez Andreje](https://github.com/ReadyPlayerNaN/nakupuj-bez-andreje) (Pavel Žák) a [Babiš v Rohlíku](https://github.com/JanPetr/babis-v-rohliku) (Jan Petr), od kterého si tenhle projekt půjčil i název.
+
+`babisovo.user.js` je kopie pro instalace z doby, kdy se projekt jmenoval Babišovo. Po jedné aktualizaci přejdou na nový soubor.

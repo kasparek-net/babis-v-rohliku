@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const source = fs.readFileSync(path.join(__dirname, "..", "babisovo.user.js"), "utf8");
+const source = fs.readFileSync(path.join(__dirname, "..", "babis-v-rohliku.user.js"), "utf8");
 const owner = new Function(`${source.match(/const BRANDS = [\s\S]*?\n  };/)[0]}
 ${source.match(/const norm = .*/)[0]}
 ${source.match(/function owner[\s\S]*?\n  }/)[0]}
