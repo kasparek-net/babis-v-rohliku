@@ -4,7 +4,7 @@ Společné: web https://babisvrohliku.cz/, soukromí https://babisvrohliku.cz/so
 
 ## Název
 
-Babiš v Rohlíku
+Babiš v Rohlíku 2.0
 
 ## Krátký popis (Chrome a Firefox)
 
@@ -31,7 +31,7 @@ Doplněk pozná značky podle údajů, které uvádí Rohlík. Firmy jsou ověř
 
 Funguje na webu www.rohlik.cz v prohlížeči, ne v aplikaci Rohlíku.
 
-Neoficiální doplněk a parodie. Projekt nesouvisí s Andrejem Babišem, holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje. Koláž v ikoně vychází z fotky od Lucie Bartoš (Wikimedia Commons), licence CC BY-SA 4.0.
+Neoficiální doplněk a parodie. Projekt nesouvisí s Andrejem Babišem, holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje. Nejde ani o pokračování staršího doplňku Babiš v Rohlíku od Jana Petra. Koláž v ikoně vychází z fotky od Lucie Bartoš (Wikimedia Commons), licence CC BY-SA 4.0.
 
 ## Chrome: Privacy practices
 
