@@ -180,6 +180,25 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
       <li><h3>Přidejte Babiše do Rohlíku</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js">Otevřít skript</a></li>
       <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
     </ol>
+    <!-- Store guides: shown instead of the script guides once the store is listed in LIVE below -->
+    <ol class="steps" data-p="mac" data-store hidden>
+      <li><h3>Stáhněte si Babiše v&nbsp;Rohlíku</h3><p>Je v&nbsp;App Storu zdarma.</p><a class="btn" href="https://apps.apple.com/cz/app/id6851156719">Otevřít v&nbsp;App Storu</a></li>
+      <li><h3>Zapněte ho v&nbsp;Safari</h3><p>Aplikaci jednou spusťte a&nbsp;klikněte na <strong>Otevřít nastavení Safari</strong>. V&nbsp;části Rozšíření zaškrtněte <strong>Babiš v&nbsp;Rohlíku</strong> a&nbsp;povolte ho pro web rohlik.cz.</p></li>
+      <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny. Pokud jste dřív používali skript přes Userscripts, vypněte ho tam.</p></li>
+    </ol>
+    <ol class="steps" data-p="ios" data-store hidden>
+      <li><h3>Stáhněte si Babiše v&nbsp;Rohlíku</h3><p>Je v&nbsp;App Storu zdarma.</p><a class="btn" href="https://apps.apple.com/cz/app/id6851156719">Otevřít v&nbsp;App Storu</a></li>
+      <li><h3>Zapněte ho v&nbsp;Safari</h3><p>V&nbsp;<strong>Nastavení → Aplikace → Safari → Rozšíření</strong> zapněte <strong>Babiš v&nbsp;Rohlíku</strong> a&nbsp;povolte ho pro web rohlik.cz.</p></li>
+      <li><h3>Otevřete Rohlík v&nbsp;Safari</h3><p>V&nbsp;aplikaci Rohlíku štítky neuvidíte, doplňky fungují jen v&nbsp;prohlížeči. Pokud jste dřív používali skript přes Userscripts, vypněte ho tam.</p></li>
+    </ol>
+    <ol class="steps" data-p="chrome" data-store hidden>
+      <li><h3>Přidejte si rozšíření</h3><p>V&nbsp;obchodě klikněte na <strong>Přidat do Chromu</strong> a&nbsp;potvrďte to. Stejně to funguje v&nbsp;Brave. Edge se může nejdřív zeptat, jestli smí instalovat rozšíření z&nbsp;jiných obchodů.</p><a class="btn" href="https://chromewebstore.google.com/detail/lpfhibagabmhnbieekiocgknkngfjbpp">Otevřít Chrome Web Store</a></li>
+      <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny. Pokud jste dřív používali skript přes Tampermonkey, vypněte ho tam.</p></li>
+    </ol>
+    <ol class="steps" data-p="firefox" data-store hidden>
+      <li><h3>Přidejte si rozšíření</h3><p>Klikněte na <strong>Přidat do Firefoxu</strong> a&nbsp;potvrďte to. Potřebujete Firefox 140 nebo novější.</p><a class="btn" href="https://addons.mozilla.org/firefox/addon/babisvrohliku/">Otevřít Doplňky Firefoxu</a></li>
+      <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny. Pokud jste dřív používali skript přes Tampermonkey, vypněte ho tam.</p></li>
+    </ol>
     <div class="ref">
       <h3>Na Rohlíku ještě nenakupujete?</h3>
       <p>Když se zaregistrujete přes <a href="https://www.rohlik.cz/?referralCode=X2LN8Y6N" rel="sponsored noopener">můj doporučující odkaz</a>, dostanete slevu 150&nbsp;Kč na každou z&nbsp;prvních tří objednávek nad 749&nbsp;Kč, pokud je stihnete do 30&nbsp;dnů od té první. Já za každou z&nbsp;nich dostanu 150&nbsp;Kč v&nbsp;kreditech.</p>
@@ -209,7 +228,7 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
       <div><h3>Odkud seznam je?</h3><p>Firmy jsou ověřené v <a href="https://www.agrofert.cz/sites/default/files/agrofert_vyrocni-zprava-2025-konsolidovana.pdf">konsolidované výroční zprávě Agrofertu za rok 2025</a>. Chybí vám tam značka? <a href="https://github.com/kasparek-net/babis-v-rohliku/issues">Napište na GitHub</a>.</p></div>
       <div><h3>Co se děje s mými daty?</h3><p>Nic. Skript se ptá jen samotného Rohlíku na značku výrobků, které máte na obrazovce. Nikam jinam nic neposílá a v prohlížeči si pamatuje jen to, jestli chcete výrobky skrývat. <a href="soukromi.html">Ochrana soukromí</a></p></div>
       <div><h3>Jak štítky vypnout?</h3><p>Na Rohlíku otevřete menu účtu vpravo nahoře. Pod volbou Vzhled je řádek Babiš v&nbsp;Rohlíku: výrobky Agrofertu můžete označit, skrýt, nebo doplněk vypnout.</p></div>
-      <div><h3>Jak se aktualizuje?</h3><p>Nové verze si z GitHubu stáhne Userscripts i Tampermonkey. V Userscripts můžete kontrolu spustit i ručně přes Check for updates.</p></div>
+      <div><h3>Jak se aktualizuje?</h3><p>Rozšíření z&nbsp;obchodu se aktualizuje samo. Skript si z&nbsp;GitHubu stáhne Userscripts i&nbsp;Tampermonkey, v&nbsp;Userscripts můžete kontrolu spustit i ručně přes Check for updates.</p></div>
     </div>
   </section>
 </main>
@@ -217,7 +236,8 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
 <script>
 document.documentElement.classList.add('js');
 const radios=[...document.querySelectorAll('input[name=p]')];
-const show=()=>{const v=radios.find(r=>r.checked).value;document.querySelectorAll('.steps').forEach(s=>s.hidden=s.dataset.p!==v)};
+const LIVE=[]; // approved stores: 'mac','ios','chrome','firefox'
+const show=()=>{const v=radios.find(r=>r.checked).value;document.querySelectorAll('.steps').forEach(s=>s.hidden=s.dataset.p!==v||'store' in s.dataset!==LIVE.includes(v))};
 const ua=navigator.userAgent;
 const guess=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Firefox/.test(ua)?'firefox':/Chrome|Edg/.test(ua)?'chrome':'mac';
 radios.forEach(r=>{r.checked=r.value===guess;r.addEventListener('change',show)});show();
