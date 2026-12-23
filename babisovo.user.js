@@ -4,7 +4,7 @@
 // @namespace    https://github.com/kasparek-net
 // @description  Labels products made by Agrofert companies on Rohlik.cz.
 // @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt. Přepínač je v menu účtu.
-// @version      1.1.2
+// @version      1.1.3
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/icon.png?v=5
 // @homepageURL  https://github.com/kasparek-net/babis-v-rohliku
@@ -17,8 +17,8 @@
 // ==/UserScript==
 
 (() => {
-  if (window.__babisovo) return;
-  window.__babisovo = true;
+  // The extension and the userscript don't share window, but they do share the DOM.
+  if (document.documentElement.dataset.babisovoMode) return;
 
   // Brand => company, checked against the Agrofert consolidated annual report 2025.
   const BRANDS = {
@@ -54,8 +54,6 @@
 
   const MODE_KEY = 'babisovo-mode';
   const MODES = [['label', 'Označit'], ['hide', 'Skrýt'], ['off', 'Vypnout']];
-  // Phosphor Icons "tag-fill", MIT license
-  const TAG_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path fill="var(--color-icon-primary, currentColor)" d="M243.31 136L144 36.69A15.86 15.86 0 0 0 132.69 32H40a8 8 0 0 0-8 8v92.69A15.86 15.86 0 0 0 36.69 144L136 243.31a16 16 0 0 0 22.63 0l84.68-84.68a16 16 0 0 0 0-22.63M84 96a12 12 0 1 1 12-12a12 12 0 0 1-12 12"/></svg>';
   const owners = new Map();
   const root = document.documentElement;
 
@@ -96,13 +94,18 @@
       row.id = 'babisovo-menu';
       row.className = themeRow.className;
       row.style.cssText = 'flex-wrap:wrap;row-gap:8px';
-      row.innerHTML = `<span class="${icon?.className || ''}">${TAG_ICON}</span><span class="${label?.className || ''}" style="white-space:nowrap">Babiš v Rohlíku</span><div class="${group?.className || ''}" style="flex-basis:100%;padding-left:24px" role="group" aria-label="Babiš v Rohlíku: výrobky Agrofertu"></div>`;
+      // Phosphor Icons "tag-fill", MIT license
+      row.innerHTML = '<span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path fill="var(--color-icon-primary, currentColor)" d="M243.31 136L144 36.69A15.86 15.86 0 0 0 132.69 32H40a8 8 0 0 0-8 8v92.69A15.86 15.86 0 0 0 36.69 144L136 243.31a16 16 0 0 0 22.63 0l84.68-84.68a16 16 0 0 0 0-22.63M84 96a12 12 0 1 1 12-12a12 12 0 0 1-12 12"/></svg></span><span style="white-space:nowrap">Babiš v Rohlíku</span><div style="flex-basis:100%;padding-left:24px" role="group" aria-label="Babiš v Rohlíku: výrobky Agrofertu"></div>';
+      [icon, label, group].forEach((el, i) => { row.children[i].className = el?.className || ''; });
       for (const [m, name] of MODES) {
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.mode = m;
         b.style.flex = '1';
-        b.innerHTML = `<span class="${text}">${name}</span>`;
+        const span = document.createElement('span');
+        span.className = text;
+        span.textContent = name;
+        b.append(span);
         b.addEventListener('click', () => setMode(m));
         row.lastElementChild.append(b);
       }

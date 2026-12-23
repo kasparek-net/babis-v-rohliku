@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Babiš v Rohlíku",
+  "description": "Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt. Neoficiální doplněk.",
+  "homepage_url": "https://babisvrohliku.cz/",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png",
+    "512": "icons/512.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.rohlik.cz/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

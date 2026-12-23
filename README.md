@@ -41,13 +41,21 @@ Podle značky, kterou u produktu uvádí Rohlík. Seznam značek je v `BRANDS` v
 
 ## Vývoj
 
-`node --test test/owner.test.js`
+Zdroj je jen jeden, `babis-v-rohliku.user.js`. Rozšíření se z něj sestaví příkazem `node tools/build-extension.mjs`:
+
+- `dist/babis-v-rohliku-chrome-*.zip` pro Chrome, Edge a Brave
+- `dist/babis-v-rohliku-firefox-*.zip` pro Firefox
+- `dist/safari` pro projekt v Xcode ve složce `safari/` (Mac, iPhone a iPad)
+
+Texty pro obchody jsou ve `store/popisy.md`.
+
+Testy: `node test/owner.test.js && node test/extension.test.js`
 
 ## Parodie a licence
 
 Koláž je parodie. Projekt nesouvisí s Andrejem Babišem, holdingem Agrofert ani s Rohlíkem a nikdo z nich ho nepodporuje.
 
-Kód je pod licencí MIT. Koláž v obrázcích (`screenshots/banner.png`, `screenshots/icon.png`, `docs/img/kolaz.webp`, `docs/img/icon.png`, `docs/img/og.jpg`) vychází z fotky [Andrej Babiš v roce 2020](https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_v_roce_2020_(cropped).jpg) od Lucie Bartoš z Wikimedia Commons. Fotka je upravená (vyříznutá a vložená do rohlíku) a koláž je stejně jako originál pod licencí [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.cs).
+Kód je pod licencí MIT. Koláž v obrázcích (`screenshots/banner.png`, `screenshots/icon.png`, `extension/icons`, ikony ve složce `safari`, `docs/img/kolaz.webp`, `docs/img/icon.png`, `docs/img/og.jpg`) vychází z fotky [Andrej Babiš v roce 2020](https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_v_roce_2020_(cropped).jpg) od Lucie Bartoš z Wikimedia Commons. Fotka je upravená (vyříznutá a vložená do rohlíku) a koláž je stejně jako originál pod licencí [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.cs).
 
 ## Inspirace
 
