@@ -16,7 +16,7 @@ import SafariServices
 typealias PlatformViewController = NSViewController
 #endif
 
-let extensionBundleIdentifier = "net.kasparek.babis-v-rohliku.Extension"
+let extensionBundleIdentifier = "net.kaspy.babisvrohliku.Extension"
 
 class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMessageHandler {
 
