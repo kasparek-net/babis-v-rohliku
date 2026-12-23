@@ -4,7 +4,7 @@
 
 Userscript, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem z holdingu Agrofert. Štítek s názvem firmy je ve výpisech, v detailu i v košíku a nic nezakrývá. Nad výpisem jde označené výrobky skrýt. V menu účtu na Rohlíku přibude řádek **Babiš v Rohlíku** s volbami Označit, Skrýt a Vypnout.
 
-**Web s návodem krok za krokem: [kasparek-net.github.io/babis-v-rohliku](https://kasparek-net.github.io/babis-v-rohliku/)**
+**Web s návodem krok za krokem: [babisvrohliku.cz](https://babisvrohliku.cz/)**
 
 ## Jak to vypadá
 
