@@ -78,6 +78,8 @@ section{padding:72px 0;border-top:2px solid var(--line);scroll-margin-top:0}
 .steps p{color:var(--soft);margin-top:4px}
 .steps strong{color:var(--ink);font-weight:600}
 .js .steps[hidden]{display:none}
+.ref{max-width:46em;margin-top:20px;padding:24px 28px 26px;background:var(--panel);border-radius:10px}
+.ref p{margin-top:6px;color:var(--soft)}
 .steps .btn{margin-top:14px;font-size:1.125rem;padding:15px 22px 16px}
 
 .shots{display:grid;gap:56px;margin-top:36px}
@@ -174,6 +176,10 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
       <li><h3>Přidejte Babiše do Rohlíku</h3><p>Otevřete skript. Tampermonkey sám nabídne instalaci, stačí ji potvrdit.</p><a class="btn" href="https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js">Otevřít skript</a></li>
       <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny.</p></li>
     </ol>
+    <div class="ref">
+      <h3>Na Rohlíku ještě nenakupujete?</h3>
+      <p>Když se zaregistrujete přes <a href="https://www.rohlik.cz/?referralCode=X2LN8Y6N" rel="sponsored noopener">můj doporučující odkaz</a>, dostanete slevu 150&nbsp;Kč na každou z&nbsp;prvních tří objednávek nad 749&nbsp;Kč, pokud je stihnete do 30&nbsp;dnů od té první. Já za každou z&nbsp;nich dostanu 150&nbsp;Kč v&nbsp;kreditech.</p>
+    </div>
   </section>
 
   <section>
@@ -203,7 +209,7 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
     </div>
   </section>
 </main>
-<footer><p>Koláž je parodie. Projekt nesouvisí s&nbsp;Andrejem Babišem, holdingem Agrofert ani s&nbsp;Rohlíkem a&nbsp;nikdo z&nbsp;nich ho nepodporuje. Kód je pod licencí MIT na <a href="https://github.com/kasparek-net/babis-v-rohliku">GitHubu</a>. Koláž vychází z&nbsp;fotky <a href="https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_v_roce_2020_(cropped).jpg">Andrej Babiš v&nbsp;roce 2020</a> od Lucie Bartoš (Wikimedia Commons), je upravená a&nbsp;stejně jako originál pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a>. Název si půjčuje od staršího doplňku <a href="https://github.com/JanPetr/babis-v-rohliku">Babiš v&nbsp;Rohlíku</a> Jana Petra.</p></footer>
+<footer><p>Koláž je parodie. Projekt nesouvisí s&nbsp;Andrejem Babišem, holdingem Agrofert ani s&nbsp;Rohlíkem a&nbsp;nikdo z&nbsp;nich ho nepodporuje. Za nákupy přes doporučující odkaz na Rohlík dostává autor kredity. Kód je pod licencí MIT na <a href="https://github.com/kasparek-net/babis-v-rohliku">GitHubu</a>. Koláž vychází z&nbsp;fotky <a href="https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_v_roce_2020_(cropped).jpg">Andrej Babiš v&nbsp;roce 2020</a> od Lucie Bartoš (Wikimedia Commons), je upravená a&nbsp;stejně jako originál pod licencí <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a>. Název si půjčuje od staršího doplňku <a href="https://github.com/JanPetr/babis-v-rohliku">Babiš v&nbsp;Rohlíku</a> Jana Petra.</p></footer>
 <script>
 document.documentElement.classList.add('js');
 const radios=[...document.querySelectorAll('input[name=p]')];
