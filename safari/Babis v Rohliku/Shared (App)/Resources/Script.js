@@ -15,3 +15,7 @@ function openPreferences() {
 }
 
 document.querySelector("button.open-preferences").addEventListener("click", openPreferences);
+
+for (const button of document.querySelectorAll("button[data-action]")) {
+    button.addEventListener("click", () => webkit.messageHandlers.controller.postMessage(button.dataset.action));
+}

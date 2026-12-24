@@ -50,6 +50,26 @@
                 "Babis v Rohliku (macOS)/resources",
               ],
             }, {
+              "path": "Guide-list.png",
+              "target-membership": [
+                "Babis v Rohliku (iOS)/resources",
+              ],
+            }, {
+              "path": "Guide-enable.png",
+              "target-membership": [
+                "Babis v Rohliku (iOS)/resources",
+              ],
+            }, {
+              "path": "Guide-allow.png",
+              "target-membership": [
+                "Babis v Rohliku (iOS)/resources",
+              ],
+            }, {
+              "path": "Guide-result.png",
+              "target-membership": [
+                "Babis v Rohliku (iOS)/resources",
+              ],
+            }, {
               "path": "Style.css",
               "target-membership": [
                 "Babis v Rohliku (iOS)/resources",
@@ -204,7 +224,7 @@
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "2",
+        "CURRENT_PROJECT_VERSION": "3",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "iOS (App)/Info.plist",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.shopping",
@@ -260,7 +280,7 @@
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "2",
+        "CURRENT_PROJECT_VERSION": "3",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
@@ -306,7 +326,7 @@
       ],
       "build-settings": {
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "2",
+        "CURRENT_PROJECT_VERSION": "3",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "iOS (Extension)/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Babiš v Rohlíku",
@@ -346,7 +366,7 @@
       ],
       "build-settings": {
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "2",
+        "CURRENT_PROJECT_VERSION": "3",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",

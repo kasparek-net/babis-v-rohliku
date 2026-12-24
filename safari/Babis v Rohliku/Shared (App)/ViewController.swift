@@ -9,6 +9,7 @@ import WebKit
 
 #if os(iOS)
 import UIKit
+import SafariServices
 typealias PlatformViewController = UIViewController
 #elseif os(macOS)
 import Cocoa
@@ -28,7 +29,16 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
         self.webView.navigationDelegate = self
 
 #if os(iOS)
-        self.webView.scrollView.isScrollEnabled = false
+        let statusBar = UIView()
+        statusBar.backgroundColor = .systemGroupedBackground
+        statusBar.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(statusBar)
+        NSLayoutConstraint.activate([
+            statusBar.topAnchor.constraint(equalTo: view.topAnchor),
+            statusBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            statusBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            statusBar.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+        ])
 #endif
 
         self.webView.configuration.userContentController.add(self, name: "controller")
@@ -38,6 +48,9 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
 #if os(iOS)
+        if #available(iOS 26.2, *) {
+            webView.evaluateJavaScript("document.body.classList.add('can-open-settings')")
+        }
         webView.evaluateJavaScript("show('ios')")
 #elseif os(macOS)
         webView.evaluateJavaScript("show('mac')")
@@ -60,7 +73,15 @@ class ViewController: PlatformViewController, WKNavigationDelegate, WKScriptMess
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-#if os(macOS)
+#if os(iOS)
+        if #available(iOS 26.2, *), message.body as? String == "open-extension" {
+            SFSafariSettings.openExtensionsSettings(forIdentifiers: [extensionBundleIdentifier]) { error in
+                if error != nil {
+                    self.webView.evaluateJavaScript("document.body.classList.remove('can-open-settings')")
+                }
+            }
+        }
+#elseif os(macOS)
         if (message.body as! String != "open-preferences") {
             return
         }
