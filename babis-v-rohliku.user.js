@@ -3,8 +3,8 @@
 // @name:en      Agrofert labels for Rohlik.cz
 // @namespace    https://github.com/kasparek-net
 // @description  Labels products made by Agrofert companies on Rohlik.cz.
-// @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt. Přepínač je v menu účtu.
-// @version      2.0.0
+// @description:cs Označí na Rohlíku výrobky firem z holdingu Agrofert a ve výpisech je umí skrýt. Přepínač je v menu účtu, bez přihlášení pod vlaječkou.
+// @version      2.0.1
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/screenshots/icon.png?v=5
 // @homepageURL  https://github.com/kasparek-net/babis-v-rohliku
@@ -65,6 +65,11 @@
     html[data-babisovo-mode="hide"] [data-test="products-grid"] div:has(> [data-babisovo-card]){display:none}
     #babisovo-bar{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:inherit}
     #babisovo-bar button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline}
+    #babisovo-guest{padding:10px 12px 12px;border-top:1px solid var(--grey-30,#ddd);background:var(--background-color-primary,#fff);color:var(--color-text-primary,#222);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    #babisovo-guest div{display:flex;gap:4px;margin-top:8px}
+    #babisovo-guest button{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 10px;border:1px solid var(--grey-30,#ddd);border-radius:6px;font-weight:600}
+    #babisovo-guest button[aria-pressed="true"]{background:#c62828;border-color:#c62828;color:#fff}
+    #babisovo-guest button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
     #babisovo-bar button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   `;
   document.head.appendChild(style);
@@ -79,7 +84,33 @@
     localStorage.setItem(MODE_KEY, m);
     localStorage.removeItem('babisovo-hide');
     renderMenu();
+    renderGuestMenu();
     run();
+  }
+
+  // Signed-out visitors have no account menu, so they get the switch under the language flag.
+  function renderGuestMenu() {
+    const menu = document.querySelector('[data-test="language-switcher"] [data-test="dropdown-options"]');
+    if (!menu) return;
+    let box = document.getElementById('babisovo-guest');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'babisovo-guest';
+      box.innerHTML = '<span>Babiš v Rohlíku</span><div role="group" aria-label="Babiš v Rohlíku: výrobky Agrofertu"></div>';
+      for (const [m, name] of MODES) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.mode = m;
+        b.textContent = name;
+        b.addEventListener('click', () => setMode(m));
+        box.lastElementChild.append(b);
+      }
+    }
+    if (box.parentElement !== menu) menu.append(box);
+    for (const b of box.querySelectorAll('button')) {
+      const on = String(b.dataset.mode === mode);
+      if (b.getAttribute('aria-pressed') !== on) b.setAttribute('aria-pressed', on);
+    }
   }
 
   // A row in Rohlik's account menu, styled like the "Vzhled" (theme) row above it.
@@ -185,6 +216,7 @@
     busy = true;
     try {
       renderMenu();
+      renderGuestMenu();
       if (mode === 'off') return renderBar();
       const missing = [...new Set(findProducts().map(p => p[0]))].filter(id => !owners.has(id));
       if (missing.length && Date.now() >= retryAt) {
@@ -203,6 +235,7 @@
 
   new MutationObserver(() => {
     if (!document.getElementById('babisovo-menu')) renderMenu();
+    if (!document.getElementById('babisovo-guest')) renderGuestMenu();
   }).observe(document.body, { childList: true, subtree: true });
 
   run();
