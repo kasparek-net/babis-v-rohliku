@@ -2,7 +2,7 @@
 
 # Babiš v Rohlíku
 
-Userscript, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem z holdingu Agrofert. Štítek s názvem firmy je ve výpisech, v detailu i v košíku a nic nezakrývá. Nad výpisem jde označené výrobky skrýt. V menu účtu na Rohlíku (bez přihlášení pod vlaječkou) přibude řádek **Babiš v Rohlíku** s volbami Označit, Skrýt a Vypnout.
+Doplněk do prohlížeče, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem z holdingu Agrofert. Štítek s názvem firmy je ve výpisech, v detailu i v košíku a nic nezakrývá. Nad výpisem jde označené výrobky skrýt. V menu účtu na Rohlíku (bez přihlášení pod vlaječkou) přibude řádek **Babiš v Rohlíku** s volbami Označit, Skrýt a Vypnout.
 
 **Web s návodem krok za krokem: [babisvrohliku.cz](https://babisvrohliku.cz/)**
 
@@ -30,7 +30,11 @@ Userscript, který na [Rohlíku](https://www.rohlik.cz) označí výrobky firem 
 
 ## Instalace
 
-1. Nainstaluj správce userscriptů: [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) pro Safari, nebo [Tampermonkey](https://www.tampermonkey.net/) pro Chrome a Firefox.
+**Chrome, Edge a Brave:** přidej si rozšíření z [Chrome Web Store](https://chromewebstore.google.com/detail/lpfhibagabmhnbieekiocgknkngfjbpp).
+
+**Safari a Firefox** (zatím jako skript):
+
+1. Nainstaluj správce userscriptů: [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) pro Safari, nebo [Tampermonkey](https://www.tampermonkey.net/) pro Firefox.
 2. Otevři [babis-v-rohliku.user.js](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js) a potvrď instalaci.
 
 ## Jak to pozná

@@ -236,7 +236,7 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
 <script>
 document.documentElement.classList.add('js');
 const radios=[...document.querySelectorAll('input[name=p]')];
-const LIVE=[]; // approved stores: 'mac','ios','chrome','firefox'
+const LIVE=['chrome']; // approved stores: 'mac','ios','chrome','firefox'
 const show=()=>{const v=radios.find(r=>r.checked).value;document.querySelectorAll('.steps').forEach(s=>s.hidden=s.dataset.p!==v||'store' in s.dataset!==LIVE.includes(v))};
 const ua=navigator.userAgent;
 const guess=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Firefox/.test(ua)?'firefox':/Chrome|Edg/.test(ua)?'chrome':'mac';
