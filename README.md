@@ -32,9 +32,11 @@ Doplněk do prohlížeče, který na [Rohlíku](https://www.rohlik.cz) označí 
 
 **Chrome, Edge a Brave:** přidej si rozšíření z [Chrome Web Store](https://chromewebstore.google.com/detail/lpfhibagabmhnbieekiocgknkngfjbpp).
 
-**Safari a Firefox** (zatím jako skript):
+**Firefox** (140 a novější): přidej si rozšíření z [Doplňků Firefoxu](https://addons.mozilla.org/firefox/addon/babisvrohliku/).
 
-1. Nainstaluj správce userscriptů: [Userscripts](https://apps.apple.com/app/userscripts/id1463298887) pro Safari, nebo [Tampermonkey](https://www.tampermonkey.net/) pro Firefox.
+**Safari** (zatím jako skript):
+
+1. Nainstaluj správce userscriptů [Userscripts](https://apps.apple.com/app/userscripts/id1463298887).
 2. Otevři [babis-v-rohliku.user.js](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js) a potvrď instalaci.
 
 ## Jak to pozná
