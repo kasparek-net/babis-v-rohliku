@@ -190,8 +190,8 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
       <li><h3>Obnovte Rohlík</h3><p>Zkuste vyhledat třeba „olma“. Štítky by měly naskočit během vteřiny. Pokud jste dřív používali skript přes Userscripts, vypněte ho tam.</p></li>
     </ol>
     <ol class="steps" data-p="ios" data-store hidden>
-      <li><h3>Stáhněte si Babiše v&nbsp;Rohlíku</h3><p>Je v&nbsp;App Storu zdarma.</p><a class="btn" href="https://apps.apple.com/cz/app/id6851156719">Otevřít v&nbsp;App Storu</a></li>
-      <li><h3>Zapněte ho v&nbsp;Safari</h3><p>V&nbsp;<strong>Nastavení → Aplikace → Safari → Rozšíření</strong> zapněte <strong>Babiš v&nbsp;Rohlíku</strong> a&nbsp;povolte ho pro web rohlik.cz.</p></li>
+      <li><h3>Stáhněte si Babiše v&nbsp;Rohlíku</h3><p>Je v&nbsp;App Storu zdarma. Potřebujete iOS 17 nebo novější.</p><a class="btn" href="https://apps.apple.com/cz/app/id6851156719">Otevřít v&nbsp;App Storu</a></li>
+      <li><h3>Zapněte ho v&nbsp;Safari</h3><p>V&nbsp;<strong>Nastavení → Aplikace → Safari → Rozšíření</strong> zapněte <strong>Babiš v&nbsp;Rohlíku 2.0</strong> a&nbsp;povolte ho pro web rohlik.cz. Obrázkový návod najdete i&nbsp;v&nbsp;aplikaci.</p></li>
       <li><h3>Otevřete Rohlík v&nbsp;Safari</h3><p>V&nbsp;aplikaci Rohlíku štítky neuvidíte, doplňky fungují jen v&nbsp;prohlížeči. Pokud jste dřív používali skript přes Userscripts, vypněte ho tam.</p></li>
     </ol>
     <ol class="steps" data-p="chrome" data-store hidden>
@@ -239,7 +239,7 @@ footer p{border-top:2px solid var(--line);padding-top:28px;max-width:none}
 <script>
 document.documentElement.classList.add('js');
 const radios=[...document.querySelectorAll('input[name=p]')];
-const LIVE=['chrome','firefox']; // approved stores: 'mac','ios','chrome','firefox'
+const LIVE=['ios','chrome','firefox']; // approved stores: 'mac','ios','chrome','firefox'
 const show=()=>{const v=radios.find(r=>r.checked).value;document.querySelectorAll('.steps').forEach(s=>s.hidden=s.dataset.p!==v||'store' in s.dataset!==LIVE.includes(v))};
 const ua=navigator.userAgent;
 const guess=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Firefox/.test(ua)?'firefox':/Chrome|Edg/.test(ua)?'chrome':'mac';

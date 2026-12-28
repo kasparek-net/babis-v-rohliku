@@ -34,7 +34,9 @@ Doplněk do prohlížeče, který na [Rohlíku](https://www.rohlik.cz) označí 
 
 **Firefox** (140 a novější): přidej si rozšíření z [Doplňků Firefoxu](https://addons.mozilla.org/firefox/addon/babisvrohliku/).
 
-**Safari** (zatím jako skript):
+**iPhone a iPad** (iOS 17 a novější): stáhni si [Babiš v Rohlíku 2.0](https://apps.apple.com/cz/app/id6851156719) z App Storu a zapni ho v Nastavení → Aplikace → Safari → Rozšíření.
+
+**Safari na Macu** (zatím jako skript):
 
 1. Nainstaluj správce userscriptů [Userscripts](https://apps.apple.com/app/userscripts/id1463298887).
 2. Otevři [babis-v-rohliku.user.js](https://raw.githubusercontent.com/kasparek-net/babis-v-rohliku/main/babis-v-rohliku.user.js) a potvrď instalaci.
